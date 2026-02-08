@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Propose Day 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Comic Sans MS', cursive;
+}
+
+.container{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:420px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{ color:#e91e63; }
+
+button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:none;
+  border-radius:25px;
+  background:#ff4081;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{ background:#e91e63; }
+
+#message{
+  margin-top:15px;
+  font-size:17px;
+  font-weight:bold;
+  color:#c2185b;
+}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin-top:12px;
+}
+
+.count{
+  font-size:32px;
+  color:#e91e63;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+  <h1>Happy Propose Day 💖</h1>
+  <p>Click one shuttuuu 😌</p>
+
+  <button onclick="love()">I Love U</button>
+  <button onclick="forever()">I Love U Forever</button>
+  <button onclick="cant()">No, I Can’t</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+let countLove = 0;
+let countForever = 0;
+let countCant = 0;
+
+function love(){
+  countLove++;
+  document.getElementById("message").innerHTML =
+    "💕 CONGRATULATION 💕<br>U got a loyal girl 💖";
+}
+
+function forever(){
+  countForever++;
+  document.getElementById("message").innerHTML =
+    "🌍 CONGRATULATION 🌍<br>U GOT A LOYAL GIRL IN THE WHOLE UNIVERSE 💖<br><br>" +
+    `<small>
+    Click Count:<br>
+    I Love U: ${countLove}<br>
+    I Love U Forever: ${countForever}<br>
+    I Can't: ${countCant}
+    </small><br><br>
+    <button onclick="giftStart()">CLICK HERE FOR UR GIFT 🎁</button>`;
+}
+
+function cant(){
+  countCant++;
+  document.getElementById("message").innerHTML =
+    "❌ Sorry, this option is not available for your life 😏";
+}
+
+function giftStart(){
+  document.getElementById("mainBox").innerHTML =
+    "<h1>Close ur eyes 👀❤️</h1>";
+  setTimeout(countdown,1000);
+}
+
+function countdown(){
+  let box = document.getElementById("mainBox");
+  let nums = ["3","2","1"];
+  let i = 0;
+
+  let interval = setInterval(()=>{
+    box.innerHTML = `<div class='count'>${nums[i]}</div>`;
+    i++;
+    if(i === nums.length){
+      clearInterval(interval);
+      setTimeout(openBox,800);
+    }
+  },800);
+}
+
+function openBox(){
+  document.getElementById("mainBox").innerHTML =
+  `
+  <h1>💋💖</h1>
+  <img src="https://static.vecteezy.com/system/resources/thumbnails/074/191/339/small/a-close-up-of-two-lovers-sharing-a-delicate-kiss-perfectly-embodying-the-essence-of-valentine-s-day-photo.jpeg">
+  <p><b>MY HEART IS FILLED WITH U SHUTTUUUU 💕</b></p>
+  <p>
+    VALENTINES WEEK OKKE ALLE?<br>
+    ORU LAYS OKKE VAANGI THANNOOODE SHUTTUUUUU 😌
+  </p>
+  <button onclick="finalGift()">HERE IS UR GIFT 🎁</button>
+  `;
+}
+
+function finalGift(){
+  document.getElementById("mainBox").innerHTML =
+  `
+  <h1>🥃❤️</h1>
+  <img src="https://www.livcheers.com/static/content/images/liquor/LCIN01350.webp">
+  <p><b>Innaaa shuttuuuuuu 😌💖</b></p>
+  `;
+}
+</script>
+
+</body>
+</html>
